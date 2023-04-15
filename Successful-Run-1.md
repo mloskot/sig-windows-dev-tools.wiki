@@ -1,3 +1,5 @@
+First stab at running local cluster, see also https://github.com/kubernetes-sigs/sig-windows-dev-tools/pull/245
+
 <details><summary>make all</summary>
 
 ```
