@@ -985,10 +985,6 @@ NAME           STATUS     ROLES           AGE   VERSION
 controlplane   Ready      control-plane   23m   v1.27.1-1+95feac5269be09
 winw1          NotReady   <none>          67s   v1.27.1-1+95feac5269be09
 vagrant@controlplane:~$ kubectl get nodes
-NAME           STATUS     ROLES           AGE   VERSION
-controlplane   Ready      control-plane   23m   v1.27.1-1+95feac5269be09
-winw1          NotReady   <none>          71s   v1.27.1-1+95feac5269be09
-vagrant@controlplane:~$ kubectl get nodes
 NAME           STATUS     ROLES           AGE     VERSION
 controlplane   Ready      control-plane   24m     v1.27.1-1+95feac5269be09
 winw1          NotReady   <none>          2m22s   v1.27.1-1+95feac5269be09
