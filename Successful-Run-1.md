@@ -1006,6 +1006,8 @@ controlplane   Ready    control-plane   36m   v1.27.1-1+95feac5269be09
 winw1          Ready    <none>          14m   v1.27.1-1+95feac5269be09
 ```
 
+At least one pod on `winw1` node has status `Running`, i.e. `calico-node-windows-bjstr`.
+
 ```
 vagrant@controlplane:~$ kubectl get pods -A -o wide
 NAMESPACE          NAME                                       READY   STATUS              RESTARTS      AGE   IP              NODE           NOMINATED NODE   READINESS GATES
