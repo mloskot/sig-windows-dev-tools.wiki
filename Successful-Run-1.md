@@ -1,5 +1,59 @@
 First stab at running local cluster, see also https://github.com/kubernetes-sigs/sig-windows-dev-tools/pull/245
 
+## 1. Patch `variables.yaml`
+
+- Upgrade Kubernetes to 1.27
+- Upgrade Calico to 3.25.1
+- Upgrade containerd to 1.7.0
+- Optionally, increase RAM and CPUs with hope for better performance of setting up the cluster
+
+```diff
+diff --git a/variables.yaml b/variables.yaml
+index f1ffd68..1fbdff2 100644
+--- a/variables.yaml
++++ b/variables.yaml
+@@ -1,5 +1,5 @@
+ # Kubernetes version, pick major and minor, patch will be the latest released.
+-kubernetes_version: "1.26"
++kubernetes_version: "1.27"
+ 
+ # if this options is used BINARIES will be downloaded instead of building from zero
+ build_from_source: "false"
+@@ -8,16 +8,16 @@ build_from_source: "false"
+ pod_cidr: "100.244.0.0/16"
+ 
+ # containerd version
+-containerd_version: "1.6.15"
+-calico_version: "3.25.0"
++containerd_version: "1.7.0"
++calico_version: "3.25.1"
+ 
+ ## Linux settings
+ k8s_linux_kubelet_nodeip: "10.20.30.10"
+ windows_node_ip: "10.20.30.11"
+-windows_ram: 6048
+-linux_ram: 4096
+-linux_cpus: 2
+-windows_cpus: 4
++windows_ram: 8192
++linux_ram: 8192
++linux_cpus: 4
++windows_cpus: 8
+ 
+ ## CHOOSE YOUR CNI ($)
+ # cni: "calico" || "antrea"
+```
+
+## 2. Run `make all`
+
+Inside WSL terminal (Ubuntu 22.04) run:
+
+```shell
+export VAGRANT=/mnt/c/HashiCorp/Vagrant/bin/vagrant.exe
+cd sig-windows-dev-tools
+make all
+```
+
 <details><summary>make all log</summary>
 
 ```
@@ -974,9 +1028,11 @@ make: *** [Makefile:60: 3-smoke-test] Error 1
 
 </details>
 
+## 3. Check status of nodes
+
 Despite the `make all` above terminated with `3-smoke-test` error the two nodes of the cluster are `Ready`
 
-```
+```shell
 $ vagrant ssh controlplane
 cni: calico
 Last login: Fri Apr 14 23:39:48 2023 from 10.0.2.2
@@ -1006,6 +1062,8 @@ controlplane   Ready    control-plane   36m   v1.27.1-1+95feac5269be09
 winw1          Ready    <none>          14m   v1.27.1-1+95feac5269be09
 ```
 
+## 4. Check status of pods
+
 At least one pod on `winw1` node has status `Running`, i.e. `calico-node-windows-bjstr`.
 
 ```
@@ -1031,4 +1089,20 @@ kube-system        kube-controller-manager-controlplane       1/1     Running   
 kube-system        kube-proxy-ms54m                           1/1     Running             0             37m   10.20.30.10     controlplane   <none>           <none>
 kube-system        kube-scheduler-controlplane                1/1     Running             0             37m   10.20.30.10     controlplane   <none>           <none>
 tigera-operator    tigera-operator-549d4f9bdb-g6k97           1/1     Running             0             37m   10.20.30.10     controlplane   <none>           <none>
+```
+
+## 5. Run `kubectl` on host
+
+Download kubeconfig from `controlplane` node:
+
+```shell
+vagrant plugin install vagrant-scp
+vagrant scp controlplane:~/.kube/config ./.kubeconfig-sig-windows-dev-tools
+```
+
+Access cluster resources
+
+```
+kubectl get nodes --kubeconfig=./.kubeconfig-sig-windows-dev-tools
+kubectl get pods -A --kubeconfig=./.kubeconfig-sig-windows-dev-tools
 ```
