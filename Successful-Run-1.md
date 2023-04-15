@@ -974,6 +974,8 @@ make: *** [Makefile:60: 3-smoke-test] Error 1
 
 </details>
 
+Despite the `make all` above terminated with `3-smoke-test` error the two nodes of the cluster are `Ready`
+
 ```
 $ vagrant ssh controlplane
 cni: calico
