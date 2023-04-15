@@ -7,6 +7,8 @@ First stab at running local cluster, see also https://github.com/kubernetes-sigs
 - Upgrade containerd to 1.7.0
 - Optionally, increase RAM and CPUs with hope for better performance of setting up the cluster
 
+<details><summary>variables.yaml.patch</summary>
+
 ```diff
 diff --git a/variables.yaml b/variables.yaml
 index f1ffd68..1fbdff2 100644
@@ -44,6 +46,8 @@ index f1ffd68..1fbdff2 100644
  # cni: "calico" || "antrea"
 ```
 
+</details>
+
 ## 2. Run `make all`
 
 Inside WSL terminal (Ubuntu 22.04) run:
@@ -54,7 +58,7 @@ cd sig-windows-dev-tools
 make all
 ```
 
-<details><summary>make all log</summary>
+<details><summary>Full make all log</summary>
 
 ```
 $ make all
