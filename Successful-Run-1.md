@@ -7,7 +7,7 @@ First stab at running local cluster, see also https://github.com/kubernetes-sigs
 - Upgrade containerd to 1.7.0
 - Optionally, increase RAM and CPUs with hope for better performance of setting up the cluster
 
-<details><summary>Diff with `variables.yaml` changes</summary>
+<details><summary>Diff with variables.yaml changes</summary>
 
 ```diff
 diff --git a/variables.yaml b/variables.yaml
