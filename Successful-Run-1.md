@@ -34,6 +34,8 @@ First stab at running local cluster, see also https://github.com/kubernetes-sigs
 
 ## 1. Patch `variables.yaml`
 
+> **NOTICE:** I don't know if these changes have been helpful or essential for the successful run, but after initial failures with the Windows node (see above), I went for a blind shot from the hip and bumped the versions.
+
 - Upgrade Kubernetes to 1.27
 - Upgrade Calico to 3.25.1
 - Upgrade containerd to 1.7.0
