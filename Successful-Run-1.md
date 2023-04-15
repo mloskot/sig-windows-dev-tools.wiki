@@ -1,11 +1,43 @@
 First stab at running local cluster, see also https://github.com/kubernetes-sigs/sig-windows-dev-tools/pull/245
 
+## 0. Host Environment
+
+- Hardware: Intel Xeon Gold 6230 CPU with 40 cores, RAM 64 GB, SSD-s
+- Windows 11
+- WSL 2 with Ubuntu 22.04 (current default)
+- VirtualBox 7.0
+- Hyper-V has NOT been disabled
+
+
+    ```powershell
+    C:\> Get-WindowsOptionalFeature -FeatureName Microsoft-Hyper-V-All -Online
+
+    FeatureName      : Microsoft-Hyper-V-All
+    DisplayName      : Hyper-V
+    Description      : Provides services and management tools for creating and running virtual machines and their resources.
+    RestartRequired  : Possible
+    State            : Enabled
+    CustomProperties :
+
+    C:\> Get-Service | findstr vm
+    Running  vmcompute          Hyper-V Host Compute Service
+    Stopped  vmicguestinterface Hyper-V Guest Service Interface
+    Stopped  vmicheartbeat      Hyper-V Heartbeat Service
+    Stopped  vmickvpexchange    Hyper-V Data Exchange Service
+    Stopped  vmicrdv            Hyper-V Remote Desktop Virtualizati...
+    Stopped  vmicshutdown       Hyper-V Guest Shutdown Service
+    Stopped  vmictimesync       Hyper-V Time Synchronization Service
+    Stopped  vmicvmsession      Hyper-V PowerShell Direct Service
+    Stopped  vmicvss            Hyper-V Volume Shadow Copy Requestor
+    Running  vmms               Hyper-V Virtual Machine Management
+    ```
+
 ## 1. Patch `variables.yaml`
 
 - Upgrade Kubernetes to 1.27
 - Upgrade Calico to 3.25.1
 - Upgrade containerd to 1.7.0
-- Optionally, increase RAM and CPUs with hope for better performance of setting up the cluster
+- Optionally, increase RAM and CPUs with hope for better performance of setting up the cluster (host hardware 
 
 <details><summary>Diff with variables.yaml changes</summary>
 
