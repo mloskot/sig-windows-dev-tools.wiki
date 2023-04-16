@@ -1,7 +1,5 @@
 Second stab at running local cluster, see also https://github.com/kubernetes-sigs/sig-windows-dev-tools/pull/245
 
-The first attempt is documented in [Successful-Run-1](https://github.com/mloskot/sig-windows-dev-tools/wiki/Successful-Run-1).
-
 ## 0. Host Environment
 
 - Secondary workstation: `DEV690`
