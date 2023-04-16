@@ -2,6 +2,7 @@ First stab at running local cluster, see also https://github.com/kubernetes-sigs
 
 ## 0. Host Environment
 
+- Secondary workstation: `DEV848`
 - Hardware: Intel Xeon Gold 6230 CPU with 40 cores, RAM 64 GB, SSD-s
 - Windows 11
 - WSL 2 with Ubuntu 22.04 (current default)
