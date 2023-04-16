@@ -1,6 +1,7 @@
 Personal wiki of `mloskot/sig-windows-dev-tools` forked from https://github.com/kubernetes-sigs/sig-windows-dev-tools
 
-- [[Successful-Run-1]]
+- [[Successful-Run-1]] - primary workstation
+- [[Successful-Run-2]] - secondary workstation
 
 ## Commands
 
